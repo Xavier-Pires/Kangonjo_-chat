@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IskaChat - Perfil Oficial ISKA</title>
+<style>
+:root {
+  --bg:#EFF4FF; --surface:#FFFFFF; --surface2:#E6EEFF;
+  --border:#B8CCF0; --accent:#0047AB; --accent-dark:#003080;
+  --accent-light:#E6EEFF; --yellow:#F5C200; --yellow-light:#FFF9DB;
+  --yellow-dark:#B8900A; --text:#0A1A3A; --text-muted:#2E4A80;
+  --text-dim:#6B82A8; --white:#FFFFFF; --danger:#CC2A30;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif;}
+html{background:var(--bg);}
+body{background:var(--bg);color:var(--text);min-height:100vh;padding-bottom:60px;}
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px;}
+
+header{background:var(--accent);position:sticky;top:0;z-index:50;padding:12px 30px;border-bottom:3px solid var(--yellow);box-shadow:0 4px 20px rgba(0,71,171,0.18);}
+.navbar{display:flex;align-items:center;justify-content:space-between;max-width:900px;margin:0 auto;}
+.logo{display:flex;align-items:center;gap:8px;color:var(--white);text-decoration:none;}
+.logo-circle{width:36px;height:36px;background:var(--white);border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center;border:2px solid var(--yellow);}
+.logo span{font-weight:700;font-size:16px;color:var(--white);}
+.nav-btn{padding:8px;border-radius:8px;border:none;background:rgba(255,255,255,0.1);color:var(--white);cursor:pointer;transition:.2s;}
+.nav-btn:hover{background:rgba(255,255,255,0.2);}
+.nav-btn svg{width:20px;height:20px;display:block;}
+
+main{max-width:820px;margin:24px auto;padding:0 16px;}
+
+/* COVER — Gradiente institucional */
+.cover-wrap{
+  position:relative;height:220px;border-radius:14px 14px 0 0;overflow:hidden;
+  background:linear-gradient(135deg,#003080 0%,#0047AB 40%,#F5C200 100%);
+}
+.cover-pattern{
+  position:absolute;inset:0;
+  background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.04) 0,rgba(255,255,255,0.04) 1px,transparent 0,transparent 50%);
+  background-size:20px 20px;
+}
+.cover-title{
+  position:absolute;bottom:20px;left:24px;
+  color:var(--white);font-size:13px;font-weight:600;
+  background:rgba(0,0,0,0.35);padding:6px 14px;border-radius:20px;
+  backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.2);
+  letter-spacing:.3px;
+}
+
+/* PROFILE CARD */
+.profile-card{background:var(--surface);border:1.5px solid var(--border);border-radius:14px;overflow:hidden;margin-bottom:20px;box-shadow:0 2px 12px rgba(0,71,171,0.08);}
+.profile-info-area{padding:0 20px 20px;}
+.profile-actions-row{display:flex;justify-content:space-between;align-items:flex-end;margin-top:-50px;margin-bottom:14px;}
+
+/* AVATAR ISKA */
+#iskaAvatarEl{
+  width:96px;height:96px;border-radius:50%;
+  background:transparent;
+  border:4px solid var(--white);
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  box-shadow:0 4px 20px rgba(0,71,171,0.25);
+}
+/* BADGE oficial */
+.badge-oficial{
+  display:inline-flex;align-items:center;gap:5px;
+  background:var(--yellow-light);border:1.5px solid var(--yellow);
+  border-radius:20px;padding:4px 12px;
+  font-size:11px;font-weight:700;color:var(--yellow-dark);
+  margin-left:8px;vertical-align:middle;
+}
+.profile-nome{font-size:22px;font-weight:700;color:var(--accent);margin-bottom:4px;}
+.profile-email{font-size:12px;color:var(--text-dim);margin-bottom:10px;}
+.stats-row{display:flex;gap:20px;font-size:13px;color:var(--text-muted);margin-bottom:12px;}
+.stats-row strong{color:var(--accent);font-weight:700;}
+.bio-text{font-size:14px;color:var(--text);line-height:1.6;}
+.info-extra{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px;font-size:12px;color:var(--text-dim);}
+
+/* ACÇÃO */
+.btn-action{display:flex;align-items:center;gap:6px;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;border:none;transition:.2s;}
+.btn-primary{background:var(--accent);color:var(--white);}
+.btn-primary:hover{background:var(--accent-dark);}
+.btn-friends{background:var(--accent-light);color:var(--accent);border:1.5px solid var(--accent);padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;}
+
+/* TABS */
+.tabs-bar{border-top:1.5px solid var(--border);padding:0 8px;display:flex;gap:4px;background:var(--surface2);}
+.tab-btn{padding:10px 18px;font-size:13px;font-weight:600;color:var(--text-dim);border-bottom:3px solid transparent;border:none;background:none;cursor:pointer;transition:.2s;}
+.tab-btn.active{color:var(--accent);border-bottom:3px solid var(--yellow);}
+
+.tab-panel{display:none;}
+.tab-panel.active{display:block;}
+
+/* POST CARD */
+.post-card{background:var(--surface);border:1.5px solid var(--border);border-radius:12px;overflow:hidden;margin-bottom:12px;box-shadow:0 1px 6px rgba(0,71,171,0.05);}
+.post-header{padding:14px 14px 10px;display:flex;align-items:center;gap:10px;}
+.post-av{
+  width:42px;height:42px;border-radius:50%;flex-shrink:0;overflow:hidden;
+  background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+  display:flex;align-items:center;justify-content:center;font-size:16px;
+  border:2px solid var(--yellow);
+}
+.post-nome{font-weight:700;font-size:14px;color:var(--accent);}
+.post-hora{font-size:11px;color:var(--text-dim);}
+.post-text{padding:4px 14px 12px;font-size:14px;color:var(--text);line-height:1.6;}
+.post-img{width:100%;max-height:400px;object-fit:cover;}
+.post-stats{padding:8px 14px;border-top:1.5px solid var(--border);font-size:12px;color:var(--text-muted);}
+.post-actions{padding:4px 8px;border-top:1.5px solid var(--border);display:flex;gap:2px;}
+.post-action-btn{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;border-radius:8px;border:none;background:none;color:var(--text-muted);cursor:pointer;font-size:12px;font-weight:600;transition:.2s;}
+.post-action-btn:hover{background:var(--surface2);color:var(--accent);}
+
+/* SOBRE */
+.sobre-item{display:flex;align-items:center;gap:12px;padding:12px;background:var(--surface2);border:1.5px solid var(--border);border-radius:8px;margin-bottom:8px;}
+.sobre-label{font-size:11px;font-weight:700;color:var(--accent);text-transform:uppercase;letter-spacing:.5px;margin-bottom:2px;}
+.sobre-val{font-size:14px;color:var(--text);}
+
+/* AMIGOS GRID */
+.amigos-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;margin-top:12px;}
+.amigo-card{background:var(--surface2);border:1.5px solid var(--border);border-radius:10px;padding:12px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:.2s;}
+.amigo-card:hover{border-color:var(--accent);}
+.am-avatar{width:38px;height:38px;border-radius:50%;background:var(--accent);color:var(--white);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;overflow:hidden;}
+
+/* SPINNER */
+#uploadSpinner{position:fixed;inset:0;background:rgba(0,71,171,0.2);z-index:999;display:none;align-items:center;justify-content:center;}
+#uploadSpinner.show{display:flex;}
+.spinner-box{background:var(--surface);border:2px solid var(--accent);border-radius:14px;padding:28px 40px;display:flex;flex-direction:column;align-items:center;gap:12px;}
+.spinner-ring{width:32px;height:32px;border:3px solid var(--border);border-top-color:var(--accent);border-radius:50%;animation:spin .8s linear infinite;}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.fade-up{animation:fadeUp .4s ease forwards;}
+
+/* ADMIN COMPOSE */
+.admin-compose{
+  background:var(--yellow-light);border:1.5px solid var(--yellow);
+  border-radius:12px;padding:14px;margin-bottom:16px;
+}
+.admin-compose-title{
+  font-size:12px;font-weight:700;color:var(--yellow-dark);
+  text-transform:uppercase;letter-spacing:.5px;margin-bottom:10px;
+  display:flex;align-items:center;gap:6px;
+}
+
+@media (max-width: 768px) {
+  main { padding: 0 8px 40px; margin-top: 16px; }
+  .cover-wrap { height: 140px; }
+  #iskaAvatarEl { width: 72px; height: 72px; font-size: 24px; }
+  .profile-actions-row { margin-top: -36px; }
+  #acoesPerfil { padding-top: 42px; gap: 6px; }
+  .profile-nome { font-size: 18px; }
+  .stats-row { gap: 12px; font-size: 12px; }
+  .tabs-bar { gap: 0; }
+  .tab-btn { padding: 10px 10px; font-size: 12px; }
+  .amigos-grid { grid-template-columns: 1fr; }
+  .admin-compose { padding: 12px; }
+}
+
+@media (max-width: 480px) {
+  .cover-wrap { height: 110px; }
+  .profile-nome { font-size: 16px; }
+  .tab-btn { font-size: 11px; padding: 8px 8px; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+}
+
+/* Fix overflow global mobile */
+html, body { overflow-x: hidden; max-width: 100vw; }
+img { max-width: 100%; }
+input, textarea, button { max-width: 100%; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="navbar">
+    <a href="feed.html" class="logo">
+      <div class="logo-circle">
+  <img src="Logo.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+</div>
+      <span>IskaChat</span>
+    </a>
+    <button class="nav-btn" onclick="window.location.href='feed.html'" title="Feed">
+      <svg fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 00-1.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+    </button>
+    <div style="display:flex;align-items:center;gap:6px;">
+  <div id="navUserIcon" onclick="window.location.href='feed.html'" style="width:34px;height:34px;border-radius:50%;background:var(--white);border:2px solid var(--yellow);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;cursor:pointer;overflow:hidden;color:var(--accent);">?</div>
+  <button onclick="window.location.href='feed.html'" style="background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.35);color:white;padding:5px 10px;border-radius:6px;font-size:11px;font-weight:600;cursor:pointer;">Sair</button>
+</div>
+  </div>
+</header>
+
+<main class="fade-up">
+
+  <div class="profile-card">
+    <div class="cover-wrap">
+      <div class="cover-pattern"></div>
+      <div class="cover-title">🎓 Instituto Superior Politécnico de Kangonjo</div>
+    </div>
+
+    <div class="profile-info-area">
+      <div class="profile-actions-row">
+        <div id="iskaAvatarEl">
+  <img src="Logo.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+</div>
+        <div id="acoesPerfil" style="display:flex;gap:8px;padding-top:55px;"></div>
+      </div>
+
+      <div class="profile-nome">
+        ISKA <span class="badge-oficial">✓ Conta Oficial</span>
+      </div>
+      <div class="profile-email">iska@ispkangonjo.ao</div>
+      <div id="statsRow" class="stats-row"></div>
+      <div class="bio-text">Conta oficial do Instituto Superior Politécnico de Kangonjo. Aqui partilhamos novidades académicas, avisos importantes e informações da instituição. Bem-vindos! 🎓</div>
+      <div class="info-extra">
+        <span>📍 Kangonjo, Angola</span>
+        <span>🌐 Instituto Superior Politécnico</span>
+      </div>
+    </div>
+
+    <div class="tabs-bar">
+      <button class="tab-btn active" data-tab="posts">📢 Publicações</button>
+      <button class="tab-btn" data-tab="amigos">👥 Seguidores</button>
+      <button class="tab-btn" data-tab="sobre">ℹ️ Sobre</button>
+    </div>
+  </div>
+
+  <!-- ADMIN COMPOSE (só visível para admin) -->
+  <div class="admin-compose" id="adminCompose" style="display:none;">
+    <div class="admin-compose-title">
+      <svg fill="currentColor" viewBox="0 0 20 20" style="width:14px;height:14px;"><path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z"/></svg>
+      Publicar como ISKA Oficial (Admin)
+    </div>
+    <div style="display:flex;gap:10px;align-items:flex-start;">
+      <div style="width:38px;height:38px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--accent-dark));border:2px solid var(--yellow);display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;">🎓</div>
+      <textarea id="adminPostContent" placeholder="Escreve um aviso, notícia ou novidade académica…" style="flex:1;background:var(--white);border:1.5px solid var(--yellow);border-radius:8px;padding:10px 14px;color:var(--text);resize:none;height:80px;font-size:14px;outline:none;"></textarea>
+    </div>
+    <div id="adminImgPreviewWrap" style="display:none;position:relative;margin-top:8px;">
+      <img id="adminImgPreview" style="width:100%;max-height:200px;object-fit:cover;border-radius:8px;border:1.5px solid var(--border);">
+      <button onclick="removerAdminImg()" style="position:absolute;top:6px;right:6px;background:rgba(0,0,0,.5);color:white;border:none;border-radius:50%;width:26px;height:26px;cursor:pointer;font-size:14px;">✕</button>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:10px;padding-top:10px;border-top:1px solid rgba(245,194,0,0.4);">
+      <label style="display:flex;align-items:center;gap:6px;cursor:pointer;color:var(--yellow-dark);font-size:13px;font-weight:600;padding:6px 10px;border-radius:6px;transition:.2s;">
+        <svg fill="currentColor" viewBox="0 0 20 20" style="width:17px;height:17px;"><path fill-rule="evenodd" d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z" clip-rule="evenodd"/></svg>
+        Foto
+        <input type="file" id="adminImageInput" style="display:none" accept="image/*">
+      </label>
+      <button id="btnAdminPostar" style="background:var(--yellow-dark);color:var(--white);padding:8px 20px;border-radius:8px;font-weight:700;font-size:13px;border:none;cursor:pointer;transition:.2s;">Publicar como ISKA</button>
+    </div>
+  </div>
+
+  <div id="tab-posts" class="tab-panel active">
+    <div id="postsISKA"></div>
+  </div>
+
+  <div id="tab-amigos" class="tab-panel">
+    <div class="profile-card" style="padding:20px;">
+      <h3 style="font-size:16px;font-weight:700;color:var(--accent);margin-bottom:12px;">Pessoas que seguem o ISKA <span id="contSeguidores" style="color:var(--text-dim);font-size:13px;font-weight:400;"></span></h3>
+      <div id="listaSeguidores" class="amigos-grid"></div>
+    </div>
+  </div>
+
+  <div id="tab-sobre" class="tab-panel">
+    <div class="profile-card" style="padding:20px;">
+      <h3 style="font-size:16px;font-weight:700;color:var(--accent);margin-bottom:16px;">Sobre o ISKA</h3>
+      <div>
+        <div class="sobre-item"><span style="font-size:22px;">🏫</span><div><div class="sobre-label">Instituição</div><div class="sobre-val">Instituto Superior Politécnico de Kangonjo</div></div></div>
+        <div class="sobre-item"><span style="font-size:22px;">✉️</span><div><div class="sobre-label">Email</div><div class="sobre-val">iska@ispkangonjo.ao</div></div></div>
+        <div class="sobre-item"><span style="font-size:22px;">📞</span><div><div class="sobre-label">Telefone</div><div class="sobre-val">+244 000 000 000</div></div></div>
+        <div class="sobre-item"><span style="font-size:22px;">📍</span><div><div class="sobre-label">Localização</div><div class="sobre-val">Kangonjo, Angola</div></div></div>
+        <div class="sobre-item"><span style="font-size:22px;">🎓</span><div><div class="sobre-label">Tipo</div><div class="sobre-val">Conta Oficial Institucional — Verificada</div></div></div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<div id="uploadSpinner">
+  <div class="spinner-box">
+    <div class="spinner-ring"></div>
+    <div style="font-size:14px;font-weight:600;color:var(--text-muted);">A publicar…</div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getStorage, ref as sRef, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+import {
+  getFirestore, doc, getDoc, getDocs, setDoc, collection,
+  query, where, orderBy, onSnapshot, addDoc, deleteDoc,
+  serverTimestamp, updateDoc, increment
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey:"AIzaSyCVD5eTGKMKDPBH0tXVdoxmM9W1ZbCsSJs",
+  authDomain:"chat-403b8.firebaseapp.com",
+  databaseURL:"https://chat-403b8-default-rtdb.firebaseio.com",
+  projectId:"chat-403b8",
+  storageBucket:"chat-403b8.firebasestorage.app",
+  messagingSenderId:"59355373755",
+  appId:"1:59355373755:web:3616ac85d1ae980fcdc99e"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+
+// UID ÚNICO da conta ISKA
+const ISKA_UID = "ISKA_OFICIAL";
+
+// Email do admin — só este pode publicar como ISKA
+// Alterar para o email real do administrador
+const ADMIN_EMAIL = "xavierpires@iska.com";
+
+let cu = null, adminMode = false;
+let adminSelectedFile = null;
+
+// TABS
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(`tab-${btn.dataset.tab}`).classList.add('active');
+  });
+});
+
+onAuthStateChanged(auth, async user => {
+  if (!user) { window.location.href = 'index.html'; return; }
+  cu = user;
+
+  // Carrega ícone do utilizador na nav
+  const snapMe = await getDoc(doc(db, "usuarios", user.uid));
+  const meData = snapMe.data();
+  const ni = document.getElementById('navUserIcon');
+  if (meData?.fotoUrl) ni.innerHTML = `<img src="${meData.fotoUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">`;
+  else ni.innerText = meData?.nome?.[0]?.toUpperCase() || '?';
+
+  // Verifica se é admin
+  adminMode = user.email === ADMIN_EMAIL;
+  if (adminMode) {
+    document.getElementById('adminCompose').style.display = 'block';
+  }
+
+  // Botão de acção (amigo / mensagem)
+  await configurarAcao(user);
+
+  // Carrega stats
+  await carregarStats();
+
+  // Carrega posts do ISKA
+  carregarPostsISKA();
+
+  // Carrega seguidores
+  carregarSeguidores();
+});
+
+async function configurarAcao(user) {
+  const box = document.getElementById('acoesPerfil');
+  box.innerHTML = '';
+
+  // Verificar se já é amigo
+  const [q1, q2] = await Promise.all([
+    getDocs(query(collection(db,"amizades"), where("de","==",ISKA_UID), where("para","==",user.uid))),
+    getDocs(query(collection(db,"amizades"), where("de","==",user.uid), where("para","==",ISKA_UID)))
+  ]);
+  const jaAmigo = !q1.empty || !q2.empty;
+
+if (adminMode) {
+    box.innerHTML = `
+      <span style="background:var(--yellow-light);border:1.5px solid var(--yellow);color:var(--yellow-dark);padding:8px 16px;border-radius:8px;font-size:13px;font-weight:700;">🔑 Modo Admin</span>
+      <button onclick="window.location.href='admin_iska.html'" style="background:var(--accent);color:white;border:none;padding:9px 18px;border-radius:8px;font-size:13px;font-weight:700;cursor:pointer;display:flex;align-items:center;gap:6px;">
+        ⚙️ Painel Admin
+      </button>`;
+    return;
+  }
+
+  if (jaAmigo) {
+    box.innerHTML = `
+      <span class="btn-friends">✓ A Seguir</span>
+      <button class="btn-action btn-primary" onclick="irParaMensagem()">
+        <svg fill="currentColor" viewBox="0 0 20 20" style="width:15px;height:15px;"><path d="M18 10c0 3.866-3.582 7-8 7a8.841 8.841 0 01-4.083-.98L2 17l1.338-3.123C2.493 12.767 2 11.434 2 10c0-3.866 3.582-7 8-7s8 3.134 8 7z"/></svg>
+        Mensagem
+      </button>`;
+  } else {
+    box.innerHTML = `<button class="btn-action btn-primary" onclick="seguirISKA()">+ Seguir ISKA</button>`;
+  }
+}
+
+window.irParaMensagem = () => {
+  window.location.href = `feed.html?chatUid=${ISKA_UID}&chatNome=ISKA%20Oficial`;
+};
+
+window.seguirISKA = async () => {
+  if (!cu) return;
+  await addDoc(collection(db,"amizades"), {
+    de: ISKA_UID, para: cu.uid, status: 'aceito', timestamp: serverTimestamp()
+  });
+  await addDoc(collection(db,"notificacoes"), {
+    para: cu.uid,
+    texto: "🎓 Começaste a seguir a conta oficial do ISKA!",
+    vista: false, tipo: 'amizade', date: serverTimestamp()
+  });
+  await configurarAcao(cu);
+};
+
+async function carregarStats() {
+  const [sP, sA] = await Promise.all([
+    getDocs(query(collection(db,"posts"), where("uid","==",ISKA_UID))),
+    getDocs(collection(db,"amizades"))
+  ]);
+  let seguidores = 0;
+  sA.forEach(d => {
+    const a = d.data();
+    if ((a.de === ISKA_UID || a.para === ISKA_UID) && a.status === 'aceito') seguidores++;
+  });
+  document.getElementById('statsRow').innerHTML = `
+    <span><strong>${sP.size}</strong> publicações</span>
+    <span><strong>${seguidores}</strong> seguidores</span>`;
+}
+
+function carregarPostsISKA() {
+  const q = query(collection(db,"posts"), where("uid","==",ISKA_UID), orderBy("date","desc"));
+  onSnapshot(q, snap => {
+    const box = document.getElementById('postsISKA');
+    box.innerHTML = '';
+    if (snap.empty) {
+      box.innerHTML = '<div style="text-align:center;padding:40px;color:var(--text-dim);font-size:13px;background:var(--surface);border:1.5px solid var(--border);border-radius:12px;">Ainda não há publicações do ISKA.</div>';
+      return;
+    }
+    snap.forEach(d => {
+      const p = d.data(); const pid = d.id;
+      const hora = p.date ? new Date(p.date.seconds*1000).toLocaleString('pt') : '';
+      const totalReacoes = Object.keys(p.reacoes||{}).length;
+      const emojis = [...new Set(Object.values(p.reacoes||{}))].slice(0,3).join('');
+      const card = document.createElement('div');
+      card.className = 'post-card';
+      card.id = `iska-post-${pid}`;
+      card.innerHTML = `
+        <div class="post-header">
+          <div class="post-av">🎓</div>
+          <div style="flex:1;">
+            <div class="post-nome">ISKA <span style="font-size:10px;background:var(--yellow-light);border:1px solid var(--yellow);color:var(--yellow-dark);border-radius:12px;padding:2px 8px;font-weight:700;margin-left:4px;">✓ Oficial</span></div>
+            <div class="post-hora">${hora}</div>
+          </div>
+          ${adminMode ? `<button onclick="eliminarPostISKA('${pid}')" style="background:none;border:none;color:var(--text-dim);cursor:pointer;padding:4px;border-radius:6px;transition:.2s;" title="Eliminar"><svg fill="currentColor" viewBox="0 0 20 20" style="width:15px;height:15px;"><path fill-rule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zm-1 8a1 1 0 012 0v4a1 1 0 11-2 0v-4zm4 0a1 1 0 10-2 0v4a1 1 0 102 0v-4z" clip-rule="evenodd"/></svg></button>` : ''}
+        </div>
+        ${p.text ? `<div class="post-text">${p.text}</div>` : ''}
+        ${p.img ? `<img src="${p.img}" class="post-img" loading="lazy">` : ''}
+        <div class="post-stats">
+          ${totalReacoes > 0 ? `${emojis} ${totalReacoes} reação(ões) · ` : ''}💬 ${p.totalComentarios||0} comentários
+        </div>
+        <div class="post-actions">
+          <button class="post-action-btn" onclick="reagirPostISKA('${pid}','${p.uid}')">
+            ${p.reacoes?.[cu?.uid] ? p.reacoes[cu.uid] : '🤍'} Reagir
+          </button>
+          <button class="post-action-btn" onclick="toggleCmtISKA('${pid}')">💬 Comentar</button>
+        </div>
+        <div id="cmts-iska-${pid}" style="display:none;padding:10px;background:var(--surface2);border-top:1.5px solid var(--border);">
+          <div id="lista-cmts-iska-${pid}" style="max-height:180px;overflow-y:auto;margin-bottom:8px;"></div>
+          <div style="display:flex;gap:6px;">
+            <input type="text" id="input-cmt-iska-${pid}" placeholder="Comentar…" style="flex:1;background:var(--white);border:1.5px solid var(--border);border-radius:6px;padding:8px 12px;color:var(--text);font-size:13px;outline:none;">
+            <button onclick="enviarCmtISKA('${pid}')" style="background:var(--accent);color:white;border:none;padding:8px 14px;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;">→</button>
+          </div>
+        </div>`;
+      box.appendChild(card);
+      escutarCmtsISKA(pid);
+    });
+  });
+}
+
+function escutarCmtsISKA(pid) {
+  const q = query(collection(db,"comentarios"), where("postId","==",pid));
+  onSnapshot(q, snap => {
+    const lista = document.getElementById(`lista-cmts-iska-${pid}`); if (!lista) return;
+    lista.innerHTML = '';
+    snap.forEach(d => {
+      const c = d.data();
+      lista.innerHTML += `<div style="display:flex;gap:8px;margin-bottom:8px;">
+        <div style="width:28px;height:28px;border-radius:50%;background:var(--accent);color:white;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;">${c.autor?.[0]||'?'}</div>
+        <div style="background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:7px 12px;flex:1;">
+          <div style="font-size:11px;font-weight:700;color:var(--accent);">${c.autor}</div>
+          <div style="font-size:13px;color:var(--text);">${c.texto}</div>
+        </div>
+      </div>`;
+    });
+  });
+}
+
+window.toggleCmtISKA = (pid) => {
+  const box = document.getElementById(`cmts-iska-${pid}`);
+  box.style.display = box.style.display === 'none' ? 'block' : 'none';
+};
+
+window.enviarCmtISKA = async (pid) => {
+  if (!cu) return;
+  const inp = document.getElementById(`input-cmt-iska-${pid}`);
+  const txt = inp.value.trim(); if (!txt) return;
+  const snapMe = await getDoc(doc(db,"usuarios",cu.uid));
+  const nome = snapMe.data()?.nome || 'Utilizador';
+  await addDoc(collection(db,"comentarios"), {
+    postId: pid, texto: txt, uid: cu.uid, autor: nome, date: serverTimestamp(), reacoes: {}
+  });
+  await updateDoc(doc(db,"posts",pid), { totalComentarios: increment(1) });
+  inp.value = '';
+};
+
+window.reagirPostISKA = async (pid, donoUid) => {
+  if (!cu) return;
+  await updateDoc(doc(db,"posts",pid), { [`reacoes.${cu.uid}`]: "❤️" });
+};
+
+window.eliminarPostISKA = async (pid) => {
+  if (!adminMode) return;
+  if (confirm('Eliminar esta publicação do ISKA?')) await deleteDoc(doc(db,"posts",pid));
+};
+
+// ADMIN: publicar como ISKA
+document.getElementById('adminImageInput').onchange = e => {
+  adminSelectedFile = e.target.files[0]; if (!adminSelectedFile) return;
+  const r = new FileReader();
+  r.onload = ev => {
+    document.getElementById('adminImgPreview').src = ev.target.result;
+    document.getElementById('adminImgPreviewWrap').style.display = 'block';
+  };
+  r.readAsDataURL(adminSelectedFile);
+};
+
+window.removerAdminImg = () => {
+  adminSelectedFile = null;
+  document.getElementById('adminImageInput').value = '';
+  document.getElementById('adminImgPreviewWrap').style.display = 'none';
+};
+
+document.getElementById('btnAdminPostar').onclick = async () => {
+  if (!adminMode) return;
+  const txt = document.getElementById('adminPostContent').value.trim();
+  if (!txt && !adminSelectedFile) { alert('Escreve algo antes de publicar.'); return; }
+
+  spinner(true);
+  try {
+    let imgUrl = '';
+    if (adminSelectedFile) {
+      const r = sRef(storage, `posts/${ISKA_UID}/${Date.now()}`);
+      await uploadBytes(r, adminSelectedFile);
+      imgUrl = await getDownloadURL(r);
+    }
+
+    // Garante que o doc do ISKA existe
+    await setDoc(doc(db,"usuarios",ISKA_UID), {
+      nome: "ISKA", apelido: "Oficial", email: "iska@ispkangonjo.ao",
+      isInstitucional: true,
+      bio: "Conta oficial do Instituto Superior Politécnico de Kangonjo. 🎓"
+    }, { merge: true });
+
+    // Publica como ISKA
+    await addDoc(collection(db,"posts"), {
+      text: txt, img: imgUrl,
+      uid: ISKA_UID,
+      nome: "ISKA",
+      date: serverTimestamp(),
+      reacoes: {}, totalComentarios: 0
+    });
+
+    // Notifica todos os amigos do ISKA sobre a nova publicação
+    const snapAmizades = await getDocs(
+      query(collection(db,"amizades"), where("de","==",ISKA_UID))
+    );
+    const batch = snapAmizades.docs.map(d => {
+      const uid = d.data().para;
+      return addDoc(collection(db,"notificacoes"), {
+        para: uid,
+        texto: `📢 ISKA publicou algo novo: "${txt.slice(0,40)}…"`,
+        vista: false, tipo: 'post', date: serverTimestamp()
+      });
+    });
+    await Promise.all(batch);
+
+    document.getElementById('adminPostContent').value = '';
+    removerAdminImg();
+    await carregarStats();
+    alert('Publicação feita com sucesso como ISKA! ✅');
+  } catch (e) { alert('Erro: ' + e.message); }
+  spinner(false);
+};
+
+async function carregarSeguidores() {
+  const [snapA, snapU] = await Promise.all([
+    getDocs(collection(db,"amizades")),
+    getDocs(collection(db,"usuarios"))
+  ]);
+  const usersMap = {}; snapU.forEach(d => usersMap[d.id] = d.data());
+  const seguidoresUids = [];
+  snapA.forEach(d => {
+    const a = d.data(); if (a.status !== 'aceito') return;
+    if (a.de === ISKA_UID) seguidoresUids.push(a.para);
+    if (a.para === ISKA_UID) seguidoresUids.push(a.de);
+  });
+  const box = document.getElementById('listaSeguidores');
+  document.getElementById('contSeguidores').innerText = `(${seguidoresUids.length})`;
+  box.innerHTML = '';
+  if (!seguidoresUids.length) { box.innerHTML = '<p style="font-size:13px;color:var(--text-dim);">Ainda não há seguidores.</p>'; return; }
+  seguidoresUids.forEach(uid => {
+    if (uid === ISKA_UID) return;
+    const u = usersMap[uid]; if (!u) return;
+    const card = document.createElement('div');
+    card.className = 'amigo-card';
+    card.onclick = () => window.location.href = `perfil.html?uid=${uid}`;
+    card.innerHTML = `
+      <div class="am-avatar">${u.fotoUrl ? `<img src="${u.fotoUrl}" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">` : (u.nome?.[0]?.toUpperCase()||'?')}</div>
+      <div>
+        <div style="font-size:13px;font-weight:600;color:var(--text);">${u.nome||''} ${u.apelido||''}</div>
+        <div style="font-size:11px;color:var(--text-dim);">${u.email||''}</div>
+      </div>`;
+    box.appendChild(card);
+  });
+}
+
+function spinner(show) {
+  const s = document.getElementById('uploadSpinner');
+  show ? s.classList.add('show') : s.classList.remove('show');
+}
+</script>
+</body>
+</html>

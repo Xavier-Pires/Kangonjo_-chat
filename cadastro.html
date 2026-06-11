@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Criar Conta - IskaChat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+  <style>
+  :root{
+    --bg:#EFF4FF; --surface:#FFFFFF; --border:#B8CCF0;
+    --accent:#0047AB; --accent-light:#E6EEFF; --accent-dark:#003080;
+    --yellow:#F5C200; --yellow-light:#FFF9DB; --yellow-dark:#B8900A;
+    --text:#0A1A3A; --text-muted:#2E4A80; --text-dim:#6B82A8;
+    --danger:#CC2A30; --white:#FFFFFF;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg);color:var(--text);min-height:100vh;
+    display:flex;align-items:center;justify-content:center;
+    padding:20px;font-family:'Inter',sans-serif;
+    background-image:radial-gradient(ellipse at 20% 50%,rgba(0,71,171,0.07) 0%,transparent 60%),
+                     radial-gradient(ellipse at 80% 20%,rgba(245,194,0,0.08) 0%,transparent 50%);
+  }
+  .card{
+    background:var(--white);width:100%;max-width:660px;
+    border-radius:20px;box-shadow:0 8px 40px rgba(0,71,171,0.13);
+    border-top:5px solid var(--accent);overflow:hidden;
+  }
+  .card-inner{padding:38px 44px;}
+  .logo-wrap{display:flex;justify-content:center;margin-bottom:16px;}
+.logo-circle{
+  width:64px;height:64px;
+  background:transparent;
+  border-radius:50%;
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  border:3px solid var(--yellow);
+  box-shadow:0 0 0 5px rgba(245,194,0,0.15),0 6px 20px rgba(0,71,171,0.2);
+  flex-shrink:0;
+}
+  .logo-ic{color:var(--yellow);font-family:'Playfair Display',serif;font-weight:800;font-size:20px;}
+  .iska-badge{display:flex;justify-content:center;margin-bottom:10px;}
+  .iska-badge span{
+    font-size:10.5px;font-weight:600;color:var(--yellow-dark);
+    background:var(--yellow-light);border:1px solid rgba(245,194,0,0.5);
+    border-radius:20px;padding:3px 14px;letter-spacing:.3px;
+  }
+  header{text-align:center;margin-bottom:26px;}
+  header h2{font-family:'Playfair Display',serif;font-size:26px;font-weight:800;color:var(--accent);}
+  header p{font-size:13.5px;color:var(--text-dim);margin-top:4px;}
+  .form-grid-2{display:grid;grid-template-columns:1fr 1fr;gap:14px;}
+  @media(max-width:520px){.form-grid-2{grid-template-columns:1fr;}}
+  .field{margin-bottom:14px;}
+  .field label{display:block;font-size:11px;font-weight:700;color:var(--accent);margin-bottom:6px;text-transform:uppercase;letter-spacing:.7px;}
+  .field input{
+    width:100%;padding:11px 14px;background:var(--accent-light);
+    border:1.5px solid var(--border);border-radius:10px;color:var(--text);
+    font-size:14px;outline:none;transition:all .2s;font-family:'Inter',sans-serif;
+  }
+  .field input:focus{border-color:var(--accent);background:var(--white);box-shadow:0 0 0 3px rgba(0,71,171,0.08);}
+  .field input::placeholder{color:var(--text-dim);}
+  .field input.err{border-color:var(--danger);}
+  .terms-text{font-size:11.5px;color:var(--text-dim);text-align:center;padding:0 16px;margin-top:6px;line-height:1.6;}
+  .iska-welcome-banner{
+    background:var(--yellow-light);border:1.5px solid var(--yellow);
+    border-radius:10px;padding:12px 16px;margin-bottom:16px;
+    display:flex;align-items:center;gap:12px;
+  }
+  .iska-welcome-icon{
+  width:38px;height:38px;border-radius:50%;flex-shrink:0;
+  background:transparent;
+  border:2px solid var(--yellow);
+  overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+  .iska-welcome-text{font-size:12px;color:var(--yellow-dark);line-height:1.5;}
+  .iska-welcome-text strong{font-weight:700;color:var(--accent-dark);}
+  .btn-register{
+    width:100%;
+    background:linear-gradient(135deg,var(--accent) 0%,var(--accent-dark) 100%);
+    color:var(--white);padding:14px;border-radius:11px;font-size:15px;font-weight:700;
+    border:none;cursor:pointer;margin-top:14px;transition:all .2s;letter-spacing:.4px;
+    box-shadow:0 4px 16px rgba(0,71,171,0.22);font-family:'Inter',sans-serif;
+  }
+  .btn-register:hover{transform:translateY(-1px);box-shadow:0 6px 20px rgba(0,71,171,0.3);}
+  .btn-register:active{transform:scale(.98);}
+  .btn-register:disabled{opacity:.6;cursor:not-allowed;transform:none;}
+  .divider{border-top:1.5px solid var(--border);margin:20px 0 14px;}
+  .login-link{text-align:center;font-size:13.5px;color:var(--text-muted);}
+  .login-link a{color:var(--accent);font-weight:700;text-decoration:none;}
+  .login-link a:hover{text-decoration:underline;}
+  .err-msg{color:var(--danger);font-size:12px;margin-top:4px;}
+  
+  @media (max-width: 480px) {
+  body { padding: 12px; }
+  .card-inner { padding: 20px 14px; overflow-x: hidden; }
+.iska-welcome-banner { flex-direction: column; text-align: center; }
+.form-grid-2 { grid-template-columns: 1fr; gap: 0; }
+  .form-grid-2 { grid-template-columns: 1fr; }
+  h2 { font-size: 20px; }
+  .field input { padding: 10px 12px; font-size: 13px; }
+  .btn-register { padding: 12px; font-size: 14px; }
+  .iska-welcome-banner { gap: 8px; padding: 10px 12px; }
+  .iska-welcome-text { font-size: 11px; }
+}
+
+@keyframes popIn {
+  from { opacity:0; transform:scale(0.85) translateY(20px); }
+  to   { opacity:1; transform:scale(1) translateY(0); }
+}
+
+/* Fix overflow global mobile */
+html, body { overflow-x: hidden; max-width: 100vw; }
+img { max-width: 100%; }
+input, textarea, button { max-width: 100%; }
+  </style>
+</head>
+<body>
+<div class="card">
+  <div class="card-inner">
+  <div class="logo-wrap">
+  <div style="display:flex;flex-direction:column;align-items:center;gap:10px;">
+    <div class="logo-circle">
+      <img src="Logo.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+    </div>
+    <div class="iska-badge"><span>Instituto Superior Politécnico de Kangonjo</span></div>
+  </div>
+</div>
+<header>
+  <h2>Criar Nova Conta</h2>
+  <p>É rápido e fácil.</p>
+</header>
+
+    <div class="iska-welcome-banner">
+      <div class="iska-welcome-icon">
+  <img src="Logo.png" style="width:100%;height:100%;object-fit:cover;border-radius:50%;">
+</div>
+      <div class="iska-welcome-text">
+        <strong>Conta ISKA Oficial incluída!</strong><br>
+        Ao registares-te, serás automaticamente amigo da conta oficial do ISKA e receberás novidades académicas.
+      </div>
+    </div>
+
+    <form id="registerForm">
+      <div class="form-grid-2">
+        <div class="field">
+          <label>Nome</label>
+          <input type="text" id="firstName" placeholder="Nome" required>
+        </div>
+        <div class="field">
+          <label>Apelido</label>
+          <input type="text" id="lastName" placeholder="Apelido" required>
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="field">
+          <label>E-mail</label>
+          <input type="email" id="email" placeholder="seu@email.com" required>
+        </div>
+        <div class="field">
+          <label>Telemóvel</label>
+          <input type="tel" id="phone" placeholder="9xx xxx xxx" required>
+        </div>
+      </div>
+      <div class="field">
+        <label>Nova Senha</label>
+        <input type="password" id="password" placeholder="Mínimo 6 caracteres" required>
+      </div>
+      <div class="field">
+        <label>Data de Nascimento <span style="font-size:11px;font-weight:400;color:var(--text-dim);">(mínimo 18 anos)</span></label>
+        <input type="date" id="birthDate" required>
+        <p id="birthDateError" class="err-msg" style="display:none;"></p>
+      </div>
+      <div class="field">
+        <label>Morada / Endereço</label>
+        <input type="text" id="address" placeholder="Rua, Cidade, País" required>
+      </div>
+
+      <p class="terms-text">Ao clicar em Registar, concordas com os nossos Termos, Política de Privacidade e Política de Cookies.</p>
+      <button type="submit" class="btn-register" id="btnRegistar">REGISTAR</button>
+    </form>
+
+    <div class="divider"></div>
+    <div class="login-link">
+      <a href="login.html">Já tens uma conta? Entrar</a>
+    </div>
+  </div>
+</div>
+
+<script>
+  const hoje = new Date();
+  const maxNasc = new Date(hoje.getFullYear()-18, hoje.getMonth(), hoje.getDate());
+  document.getElementById('birthDate').setAttribute('max', maxNasc.toISOString().split('T')[0]);
+
+  function validarIdade(v) {
+    const err = document.getElementById('birthDateError');
+    const inp = document.getElementById('birthDate');
+    if (!v) { err.style.display='none'; inp.classList.remove('err'); return true; }
+    const n = new Date(v), a = new Date(); a.setHours(0,0,0,0); n.setHours(0,0,0,0);
+    if (n >= a) { err.textContent='A data não pode ser hoje ou futura.'; err.style.display='block'; inp.classList.add('err'); return false; }
+    const lim = new Date(n); lim.setFullYear(lim.getFullYear()+18);
+    if (a < lim) { err.textContent='Tens de ter pelo menos 18 anos.'; err.style.display='block'; inp.classList.add('err'); return false; }
+    err.style.display='none'; inp.classList.remove('err'); return true;
+  }
+  document.getElementById('birthDate').addEventListener('change', e => validarIdade(e.target.value));
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import {
+  getFirestore, doc, setDoc, addDoc, collection,
+  serverTimestamp, query, where, getDocs
+} from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey:"AIzaSyCVD5eTGKMKDPBH0tXVdoxmM9W1ZbCsSJs",
+  authDomain:"chat-403b8.firebaseapp.com",
+  databaseURL:"https://chat-403b8-default-rtdb.firebaseio.com",
+  projectId:"chat-403b8",
+  storageBucket:"chat-403b8.firebasestorage.app",
+  messagingSenderId:"59355373755",
+  appId:"1:59355373755:web:3616ac85d1ae980fcdc99e"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+// UID ÚNICO da conta ISKA — igual em todos os ficheiros
+const ISKA_UID = "ISKA_OFICIAL";
+
+async function garantirContaISKA() {
+  await setDoc(doc(db, "usuarios", ISKA_UID), {
+    nome: "ISKA",
+    apelido: "Oficial",
+    email: "iska@ispkangonjo.ao",
+    telefone: "+244 000 000 000",
+    dataNascimento: "",
+    morada: "Kangonjo, Angola",
+    isInstitucional: true,
+    bio: "Conta oficial do Instituto Superior Politécnico de Kangonjo. Bem-vindos à nossa comunidade académica! 🎓"
+  }, { merge: true });
+}
+
+async function garantirAmizadeISKA(userUid) {
+  const q1 = query(collection(db,"amizades"), where("de","==",ISKA_UID), where("para","==",userUid));
+  const q2 = query(collection(db,"amizades"), where("de","==",userUid), where("para","==",ISKA_UID));
+  const [s1, s2] = await Promise.all([getDocs(q1), getDocs(q2)]);
+  if (s1.empty && s2.empty) {
+    await addDoc(collection(db,"amizades"), {
+      de: ISKA_UID, para: userUid, status: 'aceito', timestamp: serverTimestamp()
+    });
+  }
+}
+
+document.getElementById('registerForm').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('btnRegistar');
+  btn.disabled = true; btn.innerText = 'A criar conta…';
+
+  const email     = document.getElementById('email').value.trim();
+  const password  = document.getElementById('password').value;
+  const firstName = document.getElementById('firstName').value.trim();
+  const lastName  = document.getElementById('lastName').value.trim();
+  const phone     = document.getElementById('phone').value.trim();
+  const birthDate = document.getElementById('birthDate').value;
+  const address   = document.getElementById('address').value.trim();
+
+  const nascimento = new Date(birthDate);
+  const agora = new Date(); agora.setHours(0,0,0,0); nascimento.setHours(0,0,0,0);
+  if (nascimento >= agora) {
+    document.getElementById('birthDateError').textContent = 'A data não pode ser hoje ou futura.';
+    document.getElementById('birthDateError').style.display = 'block';
+    document.getElementById('birthDate').classList.add('err');
+    btn.disabled = false; btn.innerText = 'REGISTAR'; return;
+  }
+  const limite18 = new Date(nascimento); limite18.setFullYear(limite18.getFullYear()+18);
+  if (agora < limite18) {
+    document.getElementById('birthDateError').textContent = 'Tens de ter pelo menos 18 anos.';
+    document.getElementById('birthDateError').style.display = 'block';
+    document.getElementById('birthDate').classList.add('err');
+    btn.disabled = false; btn.innerText = 'REGISTAR'; return;
+  }
+
+  try {
+    const userCredential = await createUserWithEmailAndPassword(auth, email, password);
+    const user = userCredential.user;
+
+    await setDoc(doc(db, "usuarios", user.uid), {
+      nome: firstName, apelido: lastName, email,
+      telefone: phone, dataNascimento: birthDate, morada: address,
+      criadoEm: serverTimestamp(), isInstitucional: false
+    });
+
+    await garantirContaISKA();
+    await garantirAmizadeISKA(user.uid);
+
+    await addDoc(collection(db, "notificacoes"), {
+      para: user.uid,
+      texto: "🎓 Bem-vindo ao IskaChat! A conta oficial do ISKA adicionou-te como amigo.",
+      vista: false, tipo: 'amizade', date: serverTimestamp()
+    });
+
+    await addDoc(collection(db, "mensagens"), {
+      de: ISKA_UID, para: user.uid,
+      texto: `Olá ${firstName}! 👋 Bem-vindo(a) ao IskaChat, a rede social do Instituto Superior Politécnico de Kangonjo.\n\nAqui vais encontrar colegas, novidades académicas, avisos importantes e muito mais.\n\nBom proveito e bons estudos! 🎓`,
+      date: serverTimestamp(), reacoes: {}, lida: false
+    });
+
+   mostrarModal('🎉 Conta Criada!', `Bem-vindo(a) ao IskaChat, <strong>${firstName}</strong>! A tua conta foi criada com sucesso.`, 'success', () => {
+      window.location.href = "feed.html";
+    });
+  } catch (error) {
+    let msg = 'Ocorreu um erro. Tenta novamente.';
+    if (error.code === 'auth/email-already-in-use') msg = 'Este e-mail já está registado. Tenta fazer login.';
+    else if (error.code === 'auth/weak-password') msg = 'A senha é muito fraca. Usa pelo menos 6 caracteres.';
+    else if (error.code === 'auth/invalid-email') msg = 'O e-mail introduzido não é válido.';
+    mostrarModal('❌ Erro ao Registar', msg, 'error');
+    btn.disabled = false; btn.innerText = 'REGISTAR';
+  }
+});
+
+function mostrarModal(titulo, mensagem, tipo, callback) {
+  document.getElementById('modalOverlay')?.remove();
+  const cores = {
+    success: { border: '#0a6640', icon: '🎉' },
+    error:   { border: '#CC2A30', icon: '❌' },
+    warning: { border: '#B8900A', icon: '⚠️' }
+  };
+  const c = cores[tipo] || cores.warning;
+  const overlay = document.createElement('div');
+  overlay.id = 'modalOverlay';
+  overlay.style.cssText = `
+    position:fixed;inset:0;background:rgba(0,0,0,0.45);
+    z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;
+  `;
+  overlay.innerHTML = `
+    <div style="
+      background:#fff;border-radius:16px;padding:32px 28px;max-width:380px;width:100%;
+      border-top:5px solid ${c.border};box-shadow:0 8px 40px rgba(0,0,0,0.18);
+      text-align:center;animation:popIn .25s ease;
+    ">
+      <div style="font-size:42px;margin-bottom:12px;">${c.icon}</div>
+      <div style="font-size:18px;font-weight:700;color:#0A1A3A;margin-bottom:10px;">${titulo}</div>
+      <div style="font-size:14px;color:#6B82A8;line-height:1.6;margin-bottom:24px;">${mensagem}</div>
+      <button id="modalOkBtn" style="
+        background:#0047AB;color:#fff;border:none;padding:11px 32px;
+        border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;
+        width:100%;
+      ">OK</button>
+    </div>`;
+  document.body.appendChild(overlay);
+  document.getElementById('modalOkBtn').onclick = () => {
+    overlay.remove();
+    if (callback) callback();
+  };
+  if (!callback) overlay.addEventListener('click', e => { if (e.target === overlay) overlay.remove(); });
+}
+</script>
+</body>
+</html>
